@@ -12,3 +12,6 @@ __pycache__/
 # ...except the demo database, which the read-only Vercel deployment serves.
 !dashboard/pilot.db
 /public/
+
+# DS Store
+.DS_Store
