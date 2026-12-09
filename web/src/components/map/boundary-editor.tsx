@@ -97,7 +97,7 @@ export function BoundaryEditor({
         adapter: new TerraDrawMapLibreGLAdapter({ map: m }),
         modes: [
           new TerraDrawPolygonMode({
-            styles: { fillColor: "#49d18a", outlineColor: "#ffffff", outlineWidth: 2, fillOpacity: 0.3 },
+            styles: { fillColor: "#83ce79", outlineColor: "#ffffff", outlineWidth: 2, fillOpacity: 0.3 },
           }),
           new TerraDrawSelectMode({
             flags: {
@@ -105,7 +105,7 @@ export function BoundaryEditor({
                 feature: { draggable: false, coordinates: { midpoints: true, draggable: true, deletable: true } },
               },
             },
-            styles: { selectedPolygonColor: "#49d18a", selectedPolygonOutlineColor: "#ffffff", selectedPolygonFillOpacity: 0.3 },
+            styles: { selectedPolygonColor: "#83ce79", selectedPolygonOutlineColor: "#ffffff", selectedPolygonFillOpacity: 0.3 },
           }),
         ],
       });

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { LogOut } from "lucide-react";
 import Link from "next/link";
 
@@ -8,6 +9,9 @@ import { signOut } from "@/lib/actions/auth";
 import { switchOrganization } from "@/lib/actions/org";
 import { getOrgContext } from "@/lib/data";
 import { ROLE_LABEL } from "@/lib/roles";
+import { noIndex } from "@/lib/seo";
+
+export const metadata: Metadata = { robots: noIndex };
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const ctx = await getOrgContext();

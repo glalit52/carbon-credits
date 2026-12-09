@@ -90,7 +90,7 @@ export function SavedFieldsDrawer({
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `carbonstack-saved-fields-${new Date().toISOString().slice(0, 10)}.geojson`;
+    a.download = `madhuvan-saved-fields-${new Date().toISOString().slice(0, 10)}.geojson`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -101,7 +101,7 @@ export function SavedFieldsDrawer({
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `carbonstack-saved-fields-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `madhuvan-saved-fields-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -178,7 +178,7 @@ export function SavedFieldsDrawer({
                 onClick={() => setPathwayFilter(p)}
                 className={`rounded-md px-2 py-0.5 capitalize transition ${
                   pathwayFilter === p
-                    ? "bg-brand text-white font-medium"
+                    ? "bg-brand text-on-brand font-medium"
                     : "text-muted hover:bg-surface-2 hover:text-text"
                 }`}
               >

@@ -8,8 +8,9 @@ import { signOut } from "@/lib/actions/auth";
 import { createOrganization } from "@/lib/actions/org";
 import { getUser } from "@/lib/data";
 import { DEMO } from "@/lib/env";
+import { noIndex } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Set up your organisation" };
+export const metadata: Metadata = { title: "Set up your organisation", robots: noIndex };
 
 export default async function OnboardingPage() {
   if (DEMO) redirect("/app");

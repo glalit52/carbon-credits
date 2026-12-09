@@ -1,16 +1,26 @@
+import Image from "next/image";
 import Link from "next/link";
 
+import mark from "@/app/apple-icon.png";
+import { PARENT_BRAND } from "@/lib/brand";
 import { APP_NAME } from "@/lib/env";
+
+export function BrandLockup() {
+  return (
+    <span className="inline-flex items-center gap-2.5">
+      <Image src={mark} width={34} height={34} alt="" unoptimized className="shrink-0" />
+      <span className="grid leading-none">
+        <span className="font-bold tracking-tight">{APP_NAME}</span>
+        <span className="mt-1 text-[10px] font-medium whitespace-nowrap opacity-80">by {PARENT_BRAND}</span>
+      </span>
+    </span>
+  );
+}
 
 export function Logo({ href = "/" }: { href?: string }) {
   return (
-    <Link href={href} className="flex items-center gap-2 font-semibold tracking-tight">
-      <svg viewBox="0 0 32 32" className="h-7 w-7" aria-hidden>
-        <rect width="32" height="32" rx="8" className="fill-brand" />
-        <path d="M9 21c0-6 4-10 13-11-1 8-5 12-11 12" fill="none" stroke="white" strokeWidth="2.2" strokeLinecap="round" />
-        <path d="M9 23l6-6" stroke="white" strokeWidth="2.2" strokeLinecap="round" />
-      </svg>
-      <span>{APP_NAME}</span>
+    <Link href={href} className="inline-flex" aria-label={`${APP_NAME} by ${PARENT_BRAND}`}>
+      <BrandLockup />
     </Link>
   );
 }

@@ -21,7 +21,7 @@ export default async function FieldHome() {
       <h1 className="text-xl font-semibold">{t("field.title")}</h1>
       <Link
         href="/field/enrol"
-        className="flex items-center justify-center gap-2 rounded-xl bg-brand px-4 py-5 text-lg font-medium text-white shadow-sm active:bg-brand-strong"
+        className="flex items-center justify-center gap-2 rounded-xl bg-brand px-4 py-5 text-lg font-medium text-on-brand shadow-sm active:bg-brand-strong"
       >
         <Plus className="h-6 w-6" /> {t("field.enrol")}
       </Link>

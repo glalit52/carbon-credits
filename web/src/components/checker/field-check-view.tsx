@@ -20,6 +20,7 @@ import { useState } from "react";
 import { RainBars, YearBars } from "@/components/charts";
 import { Badge, Button, Card, CardHeader, Notice, Stat, Table, Td, Th } from "@/components/ui";
 
+import { PARENT_BRAND, PRODUCT_NAME } from "@/lib/brand";
 import type { CheckInput, CheckResult } from "@/lib/checker-engine";
 import { exportFieldKML } from "@/lib/saved-locations-store";
 
@@ -89,7 +90,7 @@ export function FieldCheckView({ input, result, onSave, isSaved, onPrint }: Fiel
       `Net Credits: ${result.netCreditsTonnesYear} tCO2e/year\n` +
       `Est. Annual Revenue: $${result.annualGrossRevenueUSD.toLocaleString()} USD\n` +
       `Farmer Fair Share: $${result.annualFarmerPayoutUSD.toLocaleString()} USD/year\n` +
-      `Verified via carbonstack MRV Engine.`;
+      `Assessed with ${PRODUCT_NAME} by ${PARENT_BRAND}.`;
     window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, "_blank");
   };
 
@@ -573,7 +574,7 @@ export function FieldCheckView({ input, result, onSave, isSaved, onPrint }: Fiel
               </div>
               <Link
                 href={`/app/farms/new`}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-brand px-4 py-2 text-xs font-semibold text-white hover:bg-brand-strong transition"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-brand px-4 py-2 text-xs font-semibold text-on-brand hover:bg-brand-strong transition"
               >
                 Proceed to Add Farm <ArrowRight className="h-3.5 w-3.5" />
               </Link>

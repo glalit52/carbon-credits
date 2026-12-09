@@ -1,6 +1,6 @@
 # Web app
 
-The front end for carbonstack: sign-up and organisations, farm enrolment on a
+Madhuvan by Sensegrass is the web application powered by carbonstack: sign-up and organisations, farm enrolment on a
 map, bulk import of existing records, per-farm credit estimates from the
 engine, four-eyes vintage review, issuance and farmer payments.
 

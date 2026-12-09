@@ -2,21 +2,22 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vallam and Gatugi</title>
+<title>Madhuvan by Sensegrass | Vallam and Gatugi Pilot Dashboard</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTIiIGZpbGw9IiMxMDNhMWUiLz4KICA8Y2lyY2xlIGN4PSI0NyIgY3k9IjE0IiByPSI3IiBmaWxsPSIjZmNjMzBiIi8+CiAgPHBhdGggZD0iTTMyIDQ0YzAtMTMgOC0yMCAyMC0xOS0yIDgtOCAxNC0xNiAxM00yOCAzM2MtOCAwLTEzLTYtMTQtMTUgOSAwIDE1IDUgMTYgMTFNOCA1NGMxNC0xMyAzNC0xMyA0OCAwTTE2IDU4YzEwLTcgMjItNyAzMiAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZiZWUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo=">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap">
 <style>
   :root{
     color-scheme:light;
-    --ground:#EDF0ED; --surface:#FBFCFB; --surface-2:#E3E8E4; --sunken:#E7EBE8;
+    --ground:#F5F8F1; --surface:#FBFCFB; --surface-2:#E3E8E4; --sunken:#E7EBE8;
     --ink:#16211F; --ink-2:#3C4A46; --muted:#6B7A75;
     --line:#D2DAD6; --line-soft:#E0E5E2;
-    --accent:#0F6B62; --accent-soft:#0f6b6214;
+    --accent:#276B34; --accent-soft:#276b3414;
     --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a;
     --s1-soft:#2a78d61f; --s2-soft:#eb68341f;
     --ref:#8A9691;
-    --ok:#0F6B62; --ok-soft:#0f6b6216;
+    --ok:#276B34; --ok-soft:#276b3416;
     --warn:#B26A00; --warn-soft:#b26a0016;
     --block:#C0392B; --block-soft:#c0392b16;
     --f-display:"Newsreader",Georgia,serif;
@@ -26,29 +27,29 @@
   @media (prefers-color-scheme:dark){
     :root:not([data-theme="light"]){
       color-scheme:dark;
-      --ground:#0F1512; --surface:#161E1B; --surface-2:#1D2723; --sunken:#121917;
+      --ground:#101810; --surface:#161E1B; --surface-2:#1D2723; --sunken:#121917;
       --ink:#E5EBE7; --ink-2:#BAC6C1; --muted:#8B9A94;
       --line:#2A3531; --line-soft:#222C29;
-      --accent:#57C3B3; --accent-soft:#57c3b31a;
+      --accent:#83CE79; --accent-soft:#83ce791a;
       --s1:#3987e5; --s2:#d95926; --s3:#199e70;
       --s1-soft:#3987e526; --s2-soft:#d9592626;
       --ref:#75837E;
-      --ok:#57C3B3; --ok-soft:#57c3b31a;
-      --warn:#D99A3C; --warn-soft:#d99a3c1a;
+      --ok:#83CE79; --ok-soft:#83ce791a;
+      --warn:#FCC30B; --warn-soft:#fcc30b1a;
       --block:#E0705F; --block-soft:#e0705f1a;
     }
   }
   :root[data-theme="dark"]{
     color-scheme:dark;
-    --ground:#0F1512; --surface:#161E1B; --surface-2:#1D2723; --sunken:#121917;
+    --ground:#101810; --surface:#161E1B; --surface-2:#1D2723; --sunken:#121917;
     --ink:#E5EBE7; --ink-2:#BAC6C1; --muted:#8B9A94;
     --line:#2A3531; --line-soft:#222C29;
-    --accent:#57C3B3; --accent-soft:#57c3b31a;
+    --accent:#83CE79; --accent-soft:#83ce791a;
     --s1:#3987e5; --s2:#d95926; --s3:#199e70;
     --s1-soft:#3987e526; --s2-soft:#d9592626;
     --ref:#75837E;
-    --ok:#57C3B3; --ok-soft:#57c3b31a;
-    --warn:#D99A3C; --warn-soft:#d99a3c1a;
+    --ok:#83CE79; --ok-soft:#83ce791a;
+    --warn:#FCC30B; --warn-soft:#fcc30b1a;
     --block:#E0705F; --block-soft:#e0705f1a;
   }
 
@@ -56,6 +57,8 @@
   body{background:var(--ground);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55}
   .wrap{max-width:1140px;margin:0 auto;padding-inline:18px;padding-block:0 64px}
   h1,h2,h3{text-wrap:balance}
+  .product-brand{display:inline-flex;align-items:center;gap:9px;color:var(--ink);font-weight:600;text-decoration:none}
+  .product-brand img{display:block}
   a{color:var(--accent)}
   :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
@@ -296,6 +299,9 @@
   </div>
 
   <header class="mast">
+    <a class="product-brand" href="https://madhuvan.sensegrass.com/">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTIiIGZpbGw9IiMxMDNhMWUiLz4KICA8Y2lyY2xlIGN4PSI0NyIgY3k9IjE0IiByPSI3IiBmaWxsPSIjZmNjMzBiIi8+CiAgPHBhdGggZD0iTTMyIDQ0YzAtMTMgOC0yMCAyMC0xOS0yIDgtOCAxNC0xNiAxM00yOCAzM2MtOCAwLTEzLTYtMTQtMTUgOSAwIDE1IDUgMTYgMTFNOCA1NGMxNC0xMyAzNC0xMyA0OCAwTTE2IDU4YzEwLTcgMjItNyAzMiAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZiZWUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo=" alt="" width="32" height="32"> Madhuvan by Sensegrass
+    </a>
     <h1>Two pilot plots, monitored end to end</h1>
     <p class="sub">A 2.5&nbsp;ha paddy block in the Cauvery delta and a 2.9&nbsp;ha shade-coffee block in the Kenyan highlands, run through the same quantification engine. Both are deliberately tiny, because the first thing a pilot has to answer is whether the arithmetic survives at plot scale.</p>
 
