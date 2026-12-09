@@ -2,7 +2,9 @@
 
 import { Printer, X } from "lucide-react";
 
+import { BrandLockup } from "@/components/logo";
 import { Button } from "@/components/ui";
+import { PARENT_BRAND, PRODUCT_NAME } from "@/lib/brand";
 import type { CheckInput, CheckResult } from "@/lib/checker-engine";
 
 interface PrintableReportProps {
@@ -34,7 +36,7 @@ export function PrintableReport({ input, result, onClose }: PrintableReportProps
             </span>
           </div>
           <div className="flex items-center gap-2">
-            <Button type="button" onClick={handlePrint} className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs">
+            <Button type="button" onClick={handlePrint} className="text-xs">
               <Printer className="h-3.5 w-3.5" /> Print / Save to PDF
             </Button>
             <Button type="button" variant="secondary" onClick={onClose} className="text-xs">
@@ -48,7 +50,7 @@ export function PrintableReport({ input, result, onClose }: PrintableReportProps
           {/* Header */}
           <div className="flex items-start justify-between border-b-2 border-slate-900 pb-4">
             <div>
-              <div className="text-xs font-bold uppercase tracking-widest text-emerald-700">carbonstack · dMRV Engine</div>
+              <BrandLockup />
               <h1 className="text-2xl font-black text-slate-900 mt-0.5">Carbon Credit Feasibility & MRV Assessment</h1>
               <div className="text-xs text-slate-500 mt-1">
                 Generated: {today} · Verification Standard: {result.methodology}
@@ -209,7 +211,7 @@ export function PrintableReport({ input, result, onClose }: PrintableReportProps
           {/* Footer & Signature */}
           <div className="pt-4 mt-2 border-t border-slate-300 flex items-center justify-between text-[11px] text-slate-500">
             <div>
-              <strong>carbonstack dMRV System</strong> · Automated Satellite-First Verification & Accounting
+              <strong>{PRODUCT_NAME} by {PARENT_BRAND}</strong> · Automated Satellite-First Verification & Accounting
             </div>
             <div>
               Document SHA-256 Validated · Page 1 of 1

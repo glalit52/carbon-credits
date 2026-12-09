@@ -2,7 +2,11 @@ import { ArrowRight, BadgeCheck, Compass, FileSpreadsheet, Map, Satellite, Shiel
 
 import { Logo } from "@/components/logo";
 import { ButtonLink, Card } from "@/components/ui";
-import { DEMO } from "@/lib/env";
+import { PARENT_BRAND, PARENT_URL } from "@/lib/brand";
+import { APP_NAME, DEMO } from "@/lib/env";
+import { productDescription, productTitle, publicMetadata } from "@/lib/seo";
+
+export const metadata = publicMetadata("/", productTitle, productDescription);
 
 const FEATURES = [
   {
@@ -40,7 +44,7 @@ const FEATURES = [
 export default function Home() {
   return (
     <div className="mx-auto flex min-h-dvh max-w-6xl flex-col px-5">
-      <header className="flex items-center justify-between py-5">
+      <header className="flex flex-wrap items-center justify-between gap-3 py-5">
         <Logo />
         <nav className="flex items-center gap-2">
           {!DEMO && (
@@ -53,8 +57,9 @@ export default function Home() {
       </header>
 
       <main className="flex-1">
-        <section className="py-16 sm:py-24">
-          <p className="mb-3 text-sm font-medium text-brand">Digital MRV for smallholder carbon</p>
+        <section className="relative isolate py-16 sm:py-24">
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 inset-y-8 -z-10 rounded-[2rem] bg-linear-to-br from-brand-soft/80 via-transparent to-accent-soft/60" />
+          <p className="mb-3 text-sm font-medium text-brand">{APP_NAME} · Agricultural carbon credits &amp; digital MRV</p>
           <h1 className="max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
             From a farm boundary to a paid farmer, with every tonne explained.
           </h1>
@@ -95,6 +100,9 @@ export default function Home() {
       </main>
 
       <footer className="border-t border-border py-6 text-xs text-muted">
+        <a href={PARENT_URL} className="mb-2 block w-fit font-medium text-brand hover:underline">
+          A {PARENT_BRAND} product
+        </a>
         Monitoring is simulated from each farm&apos;s real climate until a satellite provider is connected; every
         estimate says so on its face.
       </footer>

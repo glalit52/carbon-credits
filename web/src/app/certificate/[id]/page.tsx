@@ -8,8 +8,9 @@ import { Card } from "@/components/ui";
 import { PURPOSE_LABEL } from "@/lib/claims";
 import { retirementCertificate } from "@/lib/data";
 import { fmt } from "@/lib/format";
+import { noIndex } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Retirement certificate" };
+export const metadata: Metadata = { title: "Retirement certificate", robots: noIndex };
 
 export default async function CertificatePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

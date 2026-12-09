@@ -31,7 +31,7 @@ export function Badge({ tone = "neutral", children, className }: { tone?: Tone; 
 const buttonBase =
   "inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50";
 const buttonVariant = {
-  primary: "bg-brand text-white hover:bg-brand-strong",
+  primary: "bg-brand text-on-brand hover:bg-brand-strong",
   secondary: "border border-border bg-surface text-text hover:bg-surface-2",
   ghost: "text-muted hover:bg-surface-2 hover:text-text",
   danger: "bg-danger text-white hover:opacity-90",

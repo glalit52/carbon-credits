@@ -7,6 +7,7 @@ opens with no network at all and cannot render half-empty.
 
 from __future__ import annotations
 
+import base64
 import os
 import sys
 from pathlib import Path
@@ -26,7 +27,9 @@ def main() -> int:
     safe = data.replace("</", "<\\/")
     out = Path(os.environ.get("CARBONSTACK_PAGE_OUT", DASH / "index.html"))
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(template.replace("__DATA__", safe))
+    mark = (ROOT / "web" / "public" / "favicon.svg").read_bytes()
+    brand_mark = "data:image/svg+xml;base64," + base64.b64encode(mark).decode("ascii")
+    out.write_text(template.replace("__BRAND_MARK__", brand_mark).replace("__DATA__", safe))
     try:
         shown = out.relative_to(ROOT)
     except ValueError:

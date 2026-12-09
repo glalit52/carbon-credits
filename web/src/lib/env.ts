@@ -1,3 +1,5 @@
+import { PRODUCT_NAME } from "./brand";
+
 // Configuration, read once. Without Supabase settings the app runs in demo
 // mode: a read-only organisation built from sample data, so a fresh deploy
 // shows something real before anyone has set up a database.
@@ -15,7 +17,7 @@ export const SUPABASE_ANON_KEY =
 
 export const DEMO = !SUPABASE_URL || !SUPABASE_ANON_KEY;
 
-export const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME ?? "Carbonstack";
+export const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME ?? PRODUCT_NAME;
 
 /** The Python engine (api/index.py) and the token it expects. Server only. */
 export function engineConfig(): { url: string; token: string } | null {

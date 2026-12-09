@@ -1,6 +1,10 @@
+import type { Metadata } from "next";
 import { Logo } from "@/components/logo";
 import { Notice } from "@/components/ui";
 import { DEMO } from "@/lib/env";
+import { noIndex } from "@/lib/seo";
+
+export const metadata: Metadata = { robots: noIndex };
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (

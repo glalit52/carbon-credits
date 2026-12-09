@@ -1,10 +1,21 @@
 {
-  "name": "Carbonstack Field",
-  "short_name": "Field",
+  "name": "Madhuvan Field by Sensegrass",
+  "short_name": "Madhuvan Field",
   "start_url": "/field",
   "scope": "/field",
   "display": "standalone",
-  "background_color": "#f6f7f4",
-  "theme_color": "#1f7a4d",
-  "icons": []
+  "background_color": "#f5f8f1",
+  "theme_color": "#103a1e",
+  "icons": [
+    {
+      "src": "/field-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/field-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }

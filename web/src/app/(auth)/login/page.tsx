@@ -7,7 +7,7 @@ import { PasswordInput } from "@/components/password-input";
 import { Badge, Button, Card, Field, Input, Notice } from "@/components/ui";
 import { quickMockSignIn, resendConfirmation, sendMagicLink, signIn, signInWithGoogle } from "@/lib/actions/auth";
 import { notice } from "@/lib/auth-shared";
-import { GOOGLE_SIGN_IN } from "@/lib/env";
+import { APP_NAME, GOOGLE_SIGN_IN } from "@/lib/env";
 
 export const metadata: Metadata = { title: "Sign in" };
 
@@ -54,7 +54,7 @@ export default async function LoginPage({
     <div className="flex flex-col gap-6">
       <Card className="p-6 shadow-sm">
         <h1 className="text-xl font-semibold">Sign in</h1>
-        <p className="mt-1 text-sm text-muted">Welcome back to carbonstack dMRV platform.</p>
+        <p className="mt-1 text-sm text-muted">Welcome back to {APP_NAME}.</p>
 
         {said && (
           <div className="mt-4">

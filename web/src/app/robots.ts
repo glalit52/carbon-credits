@@ -1,18 +1,14 @@
 import type { MetadataRoute } from "next";
 
-import { siteUrl } from "@/lib/env";
+import { PRODUCT_URL } from "@/lib/brand";
 
 export default function robots(): MetadataRoute.Robots {
-  const base = siteUrl().replace(/\/$/, "");
   return {
-    rules: [
-      {
-        userAgent: "*",
-        allow: ["/", "/login", "/verify", "/verify/*", "/certificate/*"],
-        disallow: ["/app/", "/app/*", "/auth/*", "/s/*", "/invite/*"],
-      },
-    ],
-    sitemap: `${base}/sitemap.xml`,
+    rules: {
+      userAgent: "*",
+      allow: "/",
+      disallow: ["/app$", "/app/", "/auth/", "/field$", "/field/", "/invite/", "/s/"],
+    },
+    sitemap: `${PRODUCT_URL}/sitemap.xml`,
   };
 }
-

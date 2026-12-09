@@ -17,7 +17,7 @@ export type MapFarm = {
   area_ha: number;
 };
 
-const STATUS_COLOR = ["match", ["get", "status"], "draft", "#e0a64a", "blocked", "#f2705f", "withdrawn", "#97a59b", "#49d18a"];
+const STATUS_COLOR = ["match", ["get", "status"], "draft", "#fcc30b", "blocked", "#f2705f", "withdrawn", "#97a59b", "#83ce79"];
 
 function bounds(farms: MapFarm[]): [[number, number], [number, number]] | null {
   let minX = 180, minY = 90, maxX = -180, maxY = -90;
@@ -167,7 +167,7 @@ export function FarmMap({
             key={s}
             type="button"
             onClick={() => setStyle(s)}
-            className={`px-2.5 py-1 capitalize ${style === s ? "bg-brand text-white" : "text-muted hover:bg-surface-2"}`}
+            className={`px-2.5 py-1 capitalize ${style === s ? "bg-brand text-on-brand" : "text-muted hover:bg-surface-2"}`}
           >
             {s}
           </button>

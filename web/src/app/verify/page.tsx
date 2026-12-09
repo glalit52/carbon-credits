@@ -1,10 +1,15 @@
-import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
 import { PublicShell } from "@/components/public/public-shell";
 import { Button, Card, Input } from "@/components/ui";
+import { PRODUCT_NAME } from "@/lib/brand";
+import { publicMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Verify a credit" };
+export const metadata = publicMetadata(
+  "/verify",
+  `Verify a Carbon Credit · ${PRODUCT_NAME}`,
+  "Look up a carbon credit by code to check its issuer, methodology, and retirement status.",
+);
 
 async function lookup(form: FormData) {
   "use server";

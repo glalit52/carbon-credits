@@ -8,8 +8,9 @@ import { Card } from "@/components/ui";
 import { PURPOSE_LABEL } from "@/lib/claims";
 import { verifyCredit } from "@/lib/data";
 import { fmt } from "@/lib/format";
+import { noIndex } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Credit lookup" };
+export const metadata: Metadata = { title: "Credit lookup", robots: noIndex };
 
 export default async function CreditPage({ params }: { params: Promise<{ code: string }> }) {
   const { code } = await params;

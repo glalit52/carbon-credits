@@ -7,9 +7,10 @@ import { Badge } from "@/components/ui";
 import { getOrgContext } from "@/lib/data";
 import { fieldLanguage } from "@/lib/field-lang";
 import { translator } from "@/lib/i18n";
+import { noIndex } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Field", manifest: "/field.webmanifest" };
-export const viewport: Viewport = { themeColor: "#1f7a4d", width: "device-width", initialScale: 1 };
+export const metadata: Metadata = { title: "Field", manifest: "/field.webmanifest", robots: noIndex };
+export const viewport: Viewport = { themeColor: "#103a1e", width: "device-width", initialScale: 1 };
 
 export default async function FieldLayout({ children }: { children: React.ReactNode }) {
   const [ctx, lang] = await Promise.all([getOrgContext(), fieldLanguage()]);
