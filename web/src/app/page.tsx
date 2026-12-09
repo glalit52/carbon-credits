@@ -57,8 +57,8 @@ export default function Home() {
       </header>
 
       <main className="flex-1">
-        <section className="relative isolate py-16 sm:py-24">
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 inset-y-8 -z-10 rounded-[2rem] bg-linear-to-br from-brand-soft/80 via-transparent to-accent-soft/60" />
+        <section className="relative isolate my-6 overflow-hidden rounded-[2rem] px-6 py-12 sm:my-10 sm:px-10 sm:py-16 lg:px-14 lg:py-20">
+          <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-br from-brand-soft/80 via-transparent to-accent-soft/60" />
           <p className="mb-3 text-sm font-medium text-brand">{APP_NAME} · Agricultural carbon credits &amp; digital MRV</p>
           <h1 className="max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
             From a farm boundary to a paid farmer, with every tonne explained.
